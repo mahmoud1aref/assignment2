@@ -1,226 +1,351 @@
-//Q1
-const result = Number("123") + 7;
-console.log(result);
+///////////////Part1 (Q1)////////////////////
 
-
-//Q2
-function checkValue(value) {
-  if (!value) return "Invalid";
-  return value;
+function logPathInfo() {
+  console.log({ File: __filename, Dir: __dirname });
 }
-console.log(checkValue(0));
+logPathInfo();
 
 
-//Q3
-for (let i = 1; i <= 10; i++) {
-  if (i % 2 === 0) continue;
-  console.log(i);
+
+///////////////Q2////////////////////
+
+const path = require("path");
+
+function getFileName(filePath) {
+  return path.basename(filePath);
 }
+console.log(getFileName("/user/files/report.pdf"));
 
 
 
 
-//Q4
-const numbers = [1, 2, 3, 4, 5];
-const evenNumbers = numbers.filter(num => num % 2 === 0);
-console.log(evenNumbers);
+///////////////Q3////////////////////
 
-
-
-
-//Q5
-function mergeArrays(arr1, arr2) {
-  return [...arr1, ...arr2];
+function buildPath(obj) {
+  return path.format({ dir: obj.dir, name: obj.name, ext: obj.ext });
 }
-
-console.log(mergeArrays([1, 2, 3], [4, 5, 6]));
-
+console.log(buildPath({ dir: "/folder", name: "app", ext: ".js" }));
 
 
 
-//6
-function getDayName(num) {
-  switch (num) {
-    case 1:
-      return "Sunday";
-    case 2:
-      return "Monday";
-    case 3:
-      return "Tuesday";
-    case 4:
-      return "Wednesday";
-    case 5:
-      return "Thursday";
-    case 6:
-      return "Friday";
-    case 7:
-      return "Saturday";
-    default:
-      return "Invalid";
-  }
+
+///////////////Q4////////////////////
+
+function getExtension(filePath) {
+  return path.extname(filePath);
 }
-console.log(getDayName(2));
+console.log(getExtension("/docs/readme.md"));
 
 
 
-//Q7
-const words = ["a", "ab", "abc"];
-const lengths = words.map(word => word.length);
-console.log(lengths);
+///////////////Q5////////////////////
 
-
-
-//Q8
-function checkDivisible(num) {
-  if (num % 3 === 0 && num % 5 === 0) return "Divisible by both";
-  if (num % 3 === 0) return "Divisible by 3";
-  if (num % 5 === 0) return "Divisible by 5";
-  return "Not divisible by 3 or 5";
+function parsePath(filePath) {
+  const parsed = path.parse(filePath);
+  return { Name: parsed.name, Ext: parsed.ext };
 }
-console.log(checkDivisible(15));
-
-
-//Q9
-const square = num => num * num;
-console.log(square(5));
+console.log(parsePath("/home/app/main.js"));
 
 
 
-//Q10
-function formatPerson(person) {
-  const name = person.name;
-  const age = person.age;
-  return name + " is " + age + " years old";
+///////////////Q6////////////////////
+
+function isAbsolutePath(filePath) {
+  return path.isAbsolute(filePath);
 }
-const person = { name: 'John', age: 25 };
-console.log(formatPerson(person));
+console.log(isAbsolutePath("/home/user/file.txt"));
 
-//Q11
-function sum(a, b, c, d, e) {
-  return a + b + c + d + e;
+
+
+///////////////Q7////////////////////
+
+function joinSegments(...segments) {
+  return path.join(...segments);
 }
-console.log(sum(1, 2, 3, 4, 5));
+console.log(joinSegments("src", "components", "App.js"));
 
 
-//Q12
-function delayedSuccess() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve("Success");
-    }, 3000);
+
+///////////////Q8////////////////////
+
+function resolvePath(relativePath) {
+  return path.resolve(relativePath);
+}
+console.log(resolvePath("./index.js"));
+
+
+///////////////Q9////////////////////
+
+function joinTwoPaths(p1, p2) {
+  return path.join(p1, p2);
+}
+console.log(joinTwoPaths("/folder1", "folder2/file.txt"));
+
+
+
+///////////////Q10////////////////////
+
+const fs = require("fs");
+
+function deleteFileAsync(filePath) {
+  fs.unlink(filePath, (err) => {
+    if (err) return console.log(err.message);
+    console.log(`The ${path.basename(filePath)} is deleted.`);
   });
 }
-delayedSuccess().then(message => console.log(message));
+deleteFileAsync("/path/to/file.txt");
+
+
+///////////////Q11////////////////////
+
+function createFolderSync(folderPath) {
+  try {
+    fs.mkdirSync(folderPath);
+    console.log("Success");
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+createFolderSync("./newFolder");
+
+
+///////////////Q12////////////////////
+
+const EventEmitter = require("events");
+const emitter = new EventEmitter();
+
+emitter.on("start", () => {
+  console.log("Welcome event triggered!");
+});
+emitter.emit("start");
+
+
+///////////////Q13////////////////////
+
+emitter.on("login", (username) => {
+  console.log(`User logged in: ${username}`);
+});
+emitter.emit("login", "Ahmed");
+
+
+///////////////Q14////////////////////
+
+function readFileSyncLog(filePath) {
+  const content = fs.readFileSync(filePath, "utf8");
+  console.log(content);
+}
+readFileSyncLog("./notes.txt");
+
+
+///////////////Q15////////////////////
+
+function writeFileAsync(filePath, content) {
+  fs.writeFile(filePath, content, (err) => {
+    if (err) return console.log(err.message);
+    console.log("File written successfully.");
+  });
+}
+writeFileAsync("./async.txt", "Async save");
+
+
+///////////////Q16////////////////////
+
+function pathExists(p) {
+  return fs.existsSync(p);
+}
+console.log(pathExists("./notes.txt")); // true
 
 
 
-//Q13
-function findLargest(arr) {
-  let largest = arr[0];
-  
-  for (let i = 1; i < arr.length; i++) {
-    if (arr[i] > largest) {
-      largest = arr[i];
+///////////////Q17////////////////////
+
+const os = require("os");
+
+function getSystemInfo() {
+  return { Platform: os.platform(), Arch: os.arch() };
+}
+console.log(getSystemInfo());
+
+
+///////////////Q18////////////////////
+
+function readInChunks(filePath) {
+  const readable = fs.createReadStream(filePath);
+  readable.on("data", (chunk) => {
+    console.log(chunk);
+  });
+}
+readInChunks("./big.txt");
+
+
+///////////////Q19////////////////////
+
+function copyFileWithStreams(source, dest) {
+  const readable = fs.createReadStream(source);
+  const writable = fs.createWriteStream(dest);
+  readable.pipe(writable);
+  writable.on("finish", () => console.log("File copied using streams"));
+}
+copyFileWithStreams("./source.txt", "./dest.txt");
+
+
+///////////////Q20////////////////////
+
+const zlib = require("zlib");
+const { pipeline } = require("stream");
+
+function compressFile(source, dest) {
+  pipeline(
+    fs.createReadStream(source),
+    zlib.createGzip(),
+    fs.createWriteStream(dest),
+    (err) => {
+      if (err) return console.log(err.message);
+      console.log("File compressed successfully.");
     }
-  } 
-  return largest;
+  );
 }
-console.log(findLargest([1, 3, 7, 2, 4]));
+compressFile("./data.txt", "./data.txt.gz");
 
 
 
+/////////////////////Part2///////////////////////////////////
 
+///////////////Q1////////////////////
 
-//Q14
-function getKeys(obj) {
-  return Object.keys(obj);
+const express = require("express");
+const app = express();
+app.use(express.json());
+const USERS_FILE = path.join(__dirname, "users.json");
+
+function readUsers() {
+  return JSON.parse(fs.readFileSync(USERS_FILE, "utf8"));
 }
-console.log(getKeys({ name: "John", age: 30 }));
-
-
-
-
-
-//Q15
-function splitWords(str) {
-  return str.split(" ");
+function writeUsers(users) {
+  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
 }
-console.log(splitWords("The quick brown fox"));
+
+app.post("/user", (req, res) => {
+  const users = readUsers();
+  const { name, age, email } = req.body;
+
+  const emailExists = users.some((user) => user.email === email);
+  if (emailExists) {
+    return res.json({ message: "Email already exists." });
+  }
+
+  const newUser = {
+    id: users.length > 0 ? users[users.length - 1].id + 1 : 1,
+    name,
+    age,
+    email,
+  };
+
+  users.push(newUser);
+  writeUsers(users);
+  res.json({ message: "User added successfully." });
+});
 
 
 
-//=======================Q2======================
+///////////////Q2////////////////////
 
+app.patch("/user/:id", (req, res) => {
+  const users = readUsers();
+  const id = Number(req.params.id);
+  const userIndex = users.findIndex((user) => user.id === id);
 
-// Q1
-// The forEach() method calls a function for each element in an array.
-// The forEach() method is not executed for empty elements.
+  if (userIndex === -1) {
+    return res.json({ message: "User ID not found." });
+  }
 
-// he JavaScript for of statement loops through the values of an iterable object.
-// It lets you loop over iterable data structures such as Arrays, Strings, Maps, NodeLists, and more
+  const { name, age, email } = req.body;
+  if (name !== undefined) users[userIndex].name = name;
+  if (age !== undefined) users[userIndex].age = age;
+  if (email !== undefined) users[userIndex].email = email;
 
-
-//====================================
-
-//Q2
-// Hoisting is JavaScript's default behavior of moving declarations to the top.
-
-// var x; 
-// x = 5; 
-// elem = document.getElementById("demo");
-// elem.innerHTML = x;     
-
-
-
-//Temporal Dead Zone
-// The variable is in a "temporal dead zone" from the start of the block until it is declared:
-// carName = "Volvo";
-// let carName;
+  writeUsers(users);
+  res.json({ message: "User age updated successfully." });
+});
 
 
 
+///////////////Q3////////////////////
+
+app.delete("/user/:id", (req, res) => {
+  const users = readUsers();
+  const id = Number(req.params.id);
+  const userIndex = users.findIndex((user) => user.id === id);
+
+  if (userIndex === -1) {
+    return res.json({ message: "User ID not found." });
+  }
+
+  users.splice(userIndex, 1);
+  writeUsers(users);
+  res.json({ message: "User deleted successfully." });
+});
 
 
-// ===================================
-//Q3
-// == Used for value comparison.
-// === Used for type as well as value comparison.
+///////////////Q4////////////////////
 
-
-
-
-
-
-
-
-
-
-
-//==============================
-//Q4
-// try-catch is a way to handle errors so your program doesn't crash when something goes wrong.
-// try {
-//   const result = JSON.parse("invalid json");
-//   console.log(result);
-// } catch (error) {
-//   console.log("Something went wrong:", error.message);}
+app.get("/user", (req, res) => {
+  const users = readUsers();
+  res.json(users);
+});
 
 
 
-//================================
-//Q5
-//conversion==============
-// avaScript variables can be converted to a new variable and another data type:
-// By the use of a JavaScript function
-// Automatically by JavaScript itself
-// Number("3.14")
-// Number(Math.PI)
-// Number(" ")
-// Number("")
+///////////////Q5////////////////////
 
-//======coercion===========
-// Type coercion is the automatic conversion of values from one data type to another.
-// Type coercion happens when you perform an operation on different data types, and the JavaScript engine tries to make them "fit" together.
+app.get("/user/:id", (req, res) => {
+  const users = readUsers();
+  const id = Number(req.params.id);
+  const user = users.find((user) => user.id === id);
 
-// let result1 = ('5' + '2'); // = 52
-// let result2 = ('5' - '2'); // = 3
+  if (!user) {
+    return res.json({ message: "User not found." });
+  }
+
+  res.json(user);
+});
+
+app.listen(3000, () => console.log("Server running on http://localhost:3000"));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
